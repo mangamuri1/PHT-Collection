@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHT Collection | Natural Skincare Solutions</title>
+<meta name="description" content="PHT Collection by Pallavi Home Trends - Premium natural skincare products for healthy, glowing skin. Shop Pulipiri Special Cream, Tan Removal, Dead Skin Removal, WOW Cream and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #FDF6E3;
+    --green: #3D7A4F;
+    --green-light: #6BAF7F;
+    --green-pale: #EFF7F2;
+    --maroon: #7A1E2E;
+    --cream: #FAF8F4;
+    --white: #FFFFFF;
+    --dark: #1A1A1A;
+    --text: #3D3D3D;
+    --muted: #7A7A7A;
+    --border: #E8E4DC;
+    --shadow: 0 4px 24px rgba(0,0,0,0.07);
+    --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(250,248,244,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: var(--shadow); }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo img { height: 44px; border-radius: 8px; }
+  .nav-logo span { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--dark); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text); font-size: .88rem; font-weight: 500; transition: color .2s; letter-spacing: .02em; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--gold); color: var(--white); border: none; padding: 10px 22px; border-radius: 24px; font-family: 'DM Sans', sans-serif; font-size: .88rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .2s, transform .2s; }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--dark); border-radius: 2px; transition: .3s; }
+  .mobile-menu { display: none; position: fixed; top: 72px; left: 0; width: 100%; background: var(--cream); padding: 20px 24px 28px; border-bottom: 1px solid var(--border); z-index: 999; }
+  .mobile-menu a { display: block; padding: 12px 0; color: var(--text); text-decoration: none; font-size: 1rem; border-bottom: 1px solid var(--border); }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu.open { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #FAF8F4 0%, #EFF7F2 40%, #FDF6E3 100%);
+    display: flex; align-items: center;
+    padding: 100px 24px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(61,122,79,.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--gold-pale); border: 1px solid var(--gold-light);
+    color: var(--gold); padding: 6px 14px; border-radius: 20px;
+    font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeUp .8s ease both;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.15; color: var(--dark); font-weight: 600;
+    animation: fadeUp .8s .15s ease both;
+  }
+  .hero h1 em { color: var(--green); font-style: italic; }
+  .hero p {
+    margin-top: 16px; font-size: 1.05rem; line-height: 1.7; color: var(--muted);
+    animation: fadeUp .8s .3s ease both;
+  }
+  .hero-btns {
+    margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap;
+    animation: fadeUp .8s .45s ease both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--white);
+    padding: 14px 30px; border-radius: 30px;
+    font-size: .95rem; font-weight: 600; text-decoration: none;
+    transition: all .25s; box-shadow: 0 4px 16px rgba(201,168,76,.35);
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #b8933d; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,.4); }
+  .btn-outline {
+    background: transparent; color: var(--green);
+    padding: 14px 30px; border-radius: 30px;
+    font-size: .95rem; font-weight: 600; text-decoration: none;
+    border: 2px solid var(--green); transition: all .25s;
+  }
+  .btn-outline:hover { background: var(--green); color: var(--white); }
+  .hero-trust { margin-top: 32px; display: flex; gap: 20px; flex-wrap: wrap; animation: fadeUp .8s .6s ease both; }
+  .trust-badge { display: flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--muted); }
+  .trust-badge svg { color: var(--green); }
+
+  .hero-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    animation: fadeUp .8s .2s ease both;
+  }
+  .hero-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 20px; text-align: center;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .hero-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .hero-card:first-child { grid-column: span 2; background: linear-gradient(135deg, var(--green-pale), var(--gold-pale)); }
+  .hero-card-icon { font-size: 2rem; margin-bottom: 8px; }
+  .hero-card h3 { font-family: 'DM Sans', sans-serif; font-size: .88rem; font-weight: 600; color: var(--dark); }
+  .hero-card p { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+  .hero-stat { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--gold); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 24px; }
+  .container { max-width: 1100px; margin: 0 auto; width: 100%; }
+  .section-label {
+    display: inline-block; color: var(--green); font-size: .78rem; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--dark); line-height: 1.2; }
+  .section-title em { color: var(--gold); font-style: italic; }
+  .section-sub { font-size: 1rem; color: var(--muted); margin-top: 10px; line-height: 1.7; max-width: 560px; }
+  .section-header { margin-bottom: 50px; }
+  .section-header.centered { text-align: center; }
+  .section-header.centered .section-sub { margin: 10px auto 0; }
+
+  /* ── PRODUCTS ── */
+  .products { background: var(--white); }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+  }
+  .product-card {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+    position: relative;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .product-img {
+    width: 100%; height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--green-pale), var(--gold-pale));
+    font-size: 3.5rem; position: relative; overflow: hidden;
+  }
+  .product-img img { width: 100%; height: 100%; object-fit: contain; padding: 12px; }
+  .product-badge {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--green); color: var(--white);
+    font-size: .7rem; font-weight: 600; padding: 3px 9px; border-radius: 12px;
+    letter-spacing: .04em;
+  }
+  .product-body { padding: 18px; }
+  .product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+  .product-desc { font-size: .82rem; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+  .product-price { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--gold); }
+  .product-price small { font-size: .75rem; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+  .btn-buy {
+    background: var(--green); color: var(--white);
+    border: none; padding: 8px 16px; border-radius: 20px;
+    font-size: .8rem; font-weight: 600; cursor: pointer;
+    text-decoration: none; transition: background .2s;
+  }
+  .btn-buy:hover { background: var(--green-light); }
+
+  /* ── WHY US ── */
+  .why { background: var(--cream); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 24px; }
+  .why-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 28px 20px; text-align: center;
+    border: 1px solid var(--border); transition: transform .3s, box-shadow .3s;
+  }
+  .why-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .why-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--green-pale), var(--gold-pale));
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px; font-size: 1.6rem;
+  }
+  .why-card h3 { font-size: 1rem; font-weight: 600; color: var(--dark); font-family: 'DM Sans', sans-serif; }
+  .why-card p { font-size: .8rem; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+
+  /* ── BENEFITS ── */
+  .benefits { background: linear-gradient(135deg, var(--green) 0%, #2a5a38 100%); color: var(--white); }
+  .benefits .section-title { color: var(--white); }
+  .benefits .section-label { color: var(--gold-light); }
+  .benefits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+  .benefit-card {
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+    border-radius: var(--radius); padding: 28px 22px; backdrop-filter: blur(8px);
+    transition: background .3s, transform .3s;
+  }
+  .benefit-card:hover { background: rgba(255,255,255,.15); transform: translateY(-3px); }
+  .benefit-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--gold-light); font-weight: 300; }
+  .benefit-card h3 { font-size: 1.05rem; font-weight: 600; margin-top: 8px; color: var(--white); font-family: 'DM Sans', sans-serif; }
+  .benefit-card p { font-size: .82rem; color: rgba(255,255,255,.75); margin-top: 6px; line-height: 1.6; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--white); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+  .testimonial-card {
+    background: var(--cream); border-radius: var(--radius);
+    padding: 28px; border: 1px solid var(--border);
+    transition: transform .3s;
+  }
+  .testimonial-card:hover { transform: translateY(-3px); }
+  .stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; margin-bottom: 12px; }
+  .testimonial-text { font-size: .92rem; color: var(--text); line-height: 1.7; font-style: italic; }
+  .testimonial-author { margin-top: 16px; display: flex; align-items: center; gap: 10px; }
+  .author-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-pale), var(--gold-pale));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: var(--green); font-size: .9rem;
+  }
+  .author-name { font-weight: 600; font-size: .88rem; color: var(--dark); }
+  .author-loc { font-size: .75rem; color: var(--muted); }
+
+  /* ── FAQ ── */
+  .faq { background: var(--cream); }
+  .faq-list { max-width: 720px; margin: 0 auto; }
+  .faq-item {
+    background: var(--white); border-radius: var(--radius-sm);
+    margin-bottom: 10px; border: 1px solid var(--border); overflow: hidden;
+  }
+  .faq-q {
+    padding: 18px 22px; display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; font-weight: 600; font-size: .95rem; color: var(--dark);
+    user-select: none; transition: background .2s;
+  }
+  .faq-q:hover { background: var(--cream); }
+  .faq-q .icon { font-size: 1.2rem; color: var(--gold); transition: transform .3s; }
+  .faq-q.open .icon { transform: rotate(45deg); }
+  .faq-a { padding: 0 22px; max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s; font-size: .88rem; color: var(--muted); line-height: 1.7; }
+  .faq-a.open { max-height: 200px; padding: 0 22px 18px; }
+
+  /* ── ABOUT ── */
+  .about { background: var(--white); }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-visual {
+    background: linear-gradient(135deg, var(--green-pale), var(--gold-pale));
+    border-radius: var(--radius); padding: 40px;
+    text-align: center; border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .about-img { width: 120px; margin: 0 auto; }
+  .about-img img { width: 100%; border-radius: 12px; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stat-box {
+    background: var(--white); border-radius: var(--radius-sm);
+    padding: 16px; border: 1px solid var(--border); text-align: center;
+  }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--gold); font-weight: 600; }
+  .stat-label { font-size: .75rem; color: var(--muted); }
+  .about-text { }
+  .about-text p { font-size: .95rem; color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
+  .about-features { list-style: none; margin-top: 20px; }
+  .about-features li { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: .9rem; border-bottom: 1px solid var(--border); }
+  .about-features li:last-child { border-bottom: none; }
+  .about-features li::before { content: '✓'; color: var(--green); font-weight: 700; font-size: 1rem; }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--cream); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+  .contact-info h2 { font-size: 2rem; color: var(--dark); }
+  .contact-info p { font-size: .95rem; color: var(--muted); line-height: 1.7; margin-top: 10px; }
+  .contact-btns { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+  .btn-call {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--green); color: var(--white);
+    padding: 14px 22px; border-radius: var(--radius-sm);
+    text-decoration: none; font-weight: 600; font-size: .95rem;
+    transition: background .2s, transform .2s;
+  }
+  .btn-call:hover { background: var(--green-light); transform: translateX(4px); }
+  .btn-whatsapp {
+    display: flex; align-items: center; gap: 12px;
+    background: #25D366; color: var(--white);
+    padding: 14px 22px; border-radius: var(--radius-sm);
+    text-decoration: none; font-weight: 600; font-size: .95rem;
+    transition: background .2s, transform .2s;
+  }
+  .btn-whatsapp:hover { background: #1ebe59; transform: translateX(4px); }
+  .contact-form {
+    background: var(--white); border-radius: var(--radius);
+    padding: 32px; border: 1px solid var(--border);
+  }
+  .contact-form h3 { font-size: 1.3rem; margin-bottom: 20px; color: var(--dark); }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 11px 14px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--cream);
+    font-family: 'DM Sans', sans-serif; font-size: .9rem; color: var(--text);
+    transition: border-color .2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--green); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .btn-submit {
+    width: 100%; background: var(--gold); color: var(--white);
+    border: none; padding: 13px; border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 600;
+    cursor: pointer; transition: background .2s;
+  }
+  .btn-submit:hover { background: #b8933d; }
+  .map-placeholder {
+    background: var(--white); border-radius: var(--radius-sm);
+    border: 1px solid var(--border); height: 180px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--muted); font-size: .88rem; margin-top: 16px;
+  }
+  .map-placeholder .map-icon { font-size: 2rem; margin-bottom: 6px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,.8);
+    padding: 60px 24px 24px;
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+    padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .footer-brand img { height: 48px; border-radius: 8px; margin-bottom: 14px; }
+  .footer-brand p { font-size: .85rem; line-height: 1.7; color: rgba(255,255,255,.6); }
+  .footer-col h4 { font-size: .88rem; font-weight: 600; color: var(--white); margin-bottom: 16px; letter-spacing: .04em; }
+  .footer-col a { display: block; color: rgba(255,255,255,.6); text-decoration: none; font-size: .85rem; margin-bottom: 10px; transition: color .2s; }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom {
+    max-width: 1100px; margin: 24px auto 0;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: .78rem; color: rgba(255,255,255,.4); flex-wrap: wrap; gap: 8px;
+  }
+
+  /* ── FLOATING BUTTONS ── */
+  .float-wa {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    background: #25D366; color: var(--white);
+    width: 54px; height: 54px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,.4);
+    font-size: 1.5rem; transition: transform .3s, box-shadow .3s;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  .float-wa:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,.5); }
+  @keyframes pulse { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)} 50%{box-shadow:0 4px 32px rgba(37,211,102,.6)} }
+
+  .sticky-call {
+    display: none;
+    position: fixed; bottom: 0; left: 0; width: 100%; z-index: 998;
+    background: var(--gold); color: var(--white);
+    padding: 14px; text-align: center; text-decoration: none;
+    font-weight: 700; font-size: 1rem; letter-spacing: .02em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: block; margin-top: 40px; }
+    .hero-carousel { height: 280px; }
+    .about-inner { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .sticky-call { display: block; }
+    .float-wa { bottom: 70px; }
+  }
+  @media(max-width: 500px) {
+    .footer-inner { grid-template-columns: 1fr; }
+    .hero { padding: 90px 16px 50px; }
+    section { padding: 60px 16px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ── ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── CAROUSEL ── */
+  .hero-carousel {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .hero-slide {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    object-fit: contain;
+    background: var(--white);
+  }
+  .hero-slide.active { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="Logo.jpg" alt="PHT Collection Logo">
+    <span>PHT Collection</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/919640170779" target="_blank" class="nav-cta">💬 WhatsApp Us</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#products" onclick="closeMobile()">Products</a>
+  <a href="#why" onclick="closeMobile()">Why Choose Us</a>
+  <a href="#about" onclick="closeMobile()">About Us</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="https://wa.me/919640170779" target="_blank" style="color:var(--green);font-weight:700;">💬 WhatsApp: 9640170779</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <img src="Logo.jpg" alt="PHT Logo" style="height: 100px; border-radius: 16px; margin-bottom: 24px; box-shadow: var(--shadow);">
+      <br>
+      <span class="hero-badge">🌿 100% Natural Ingredients</span>
+      <h1>Natural Skincare Solutions for <em>Healthy, Glowing</em> Skin</h1>
+      <p>Premium skincare products designed to help you achieve clear, healthy, and beautiful skin naturally. Trusted by customers across India.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">🛍️ Shop Now</a>
+        <a href="https://wa.me/919640170779" target="_blank" class="btn-outline">💬 WhatsApp Us</a>
+      </div>
+      <div class="hero-trust">
+        <span class="trust-badge">✅ Quality Tested</span>
+        <span class="trust-badge">✅ Affordable Prices</span>
+        <span class="trust-badge">✅ Daily Use Safe</span>
+      </div>
+    </div>
+    <div class="hero-visual hero-carousel">
+      <img src="Screenshot 2026-06-02 014908.png" class="hero-slide active" alt="Slide 1">
+      <img src="Screenshot 2026-06-02 014927.png" class="hero-slide" alt="Slide 2">
+      <img src="Screenshot 2026-06-02 014935.png" class="hero-slide" alt="Slide 3">
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Our Collection</span>
+      <h2 class="section-title">Premium Skincare <em>Products</em></h2>
+      <p class="section-sub">Handpicked formulas that deliver visible results for all skin types.</p>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card reveal">
+        <div class="product-img" style="background: none; padding: 0;">
+          <img src="pulipiri_cream_1780345988487.png" alt="Pulipiri Special Cream" style="width: 100%; height: 100%; object-fit: cover; padding: 0;">
+          <span class="product-badge">Best Seller</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Pulipiri Special Cream</div>
+          <div class="product-desc">Specially formulated for warts removal and daily skin care needs. GMP certified with no side effects.</div>
+          <div class="product-footer">
+            <div class="product-price">₹110 <small>/ unit</small></div>
+            <a href="https://wa.me/919640170779?text=I'm interested in Pulipiri Special Cream" class="btn-buy" target="_blank">Order</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img" style="background: none; padding: 0;">
+          <img src="tan_removal_cream_1780346006917.png" alt="Tan Removal Cream" style="width: 100%; height: 100%; object-fit: cover; padding: 0;">
+          <span class="product-badge">Popular</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Tan Removal Cream</div>
+          <div class="product-desc">Helps reduce tanning and restore a brighter, more even skin tone. Visible results in weeks.</div>
+          <div class="product-footer">
+            <div class="product-price">₹549 <small>/ unit</small></div>
+            <a href="https://wa.me/919640170779?text=I'm interested in Tan Removal Cream" class="btn-buy" target="_blank">Order</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img" style="background: none; padding: 0;">
+          <img src="dead_skin_cream_1780346023638.png" alt="Dead Skin Removal Cream" style="width: 100%; height: 100%; object-fit: cover; padding: 0;">
+        </div>
+        <div class="product-body">
+          <div class="product-name">Dead Skin Removal Cream</div>
+          <div class="product-desc">Removes dead skin cells and improves skin texture. For face and body use.</div>
+          <div class="product-footer">
+            <div class="product-price" style="font-size:1rem;color:var(--muted);">Ask for Price</div>
+            <a href="https://wa.me/919640170779?text=I'm interested in Dead Skin Removal Cream" class="btn-buy" target="_blank">Order</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img" style="background: none; padding: 0;">
+          <img src="wow_cream_1780346037427.png" alt="WOW Cream" style="width: 100%; height: 100%; object-fit: cover; padding: 0;">
+          <span class="product-badge" style="background:var(--gold);">Premium</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">WOW Cream</div>
+          <div class="product-desc">Advanced skincare formula for smooth, healthy-looking skin. Nourishing daily treatment.</div>
+          <div class="product-footer">
+            <div class="product-price">₹690 <small>/ unit</small></div>
+            <a href="https://wa.me/919640170779?text=I'm interested in WOW Cream" class="btn-buy" target="_blank">Order</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img" style="background: none; padding: 0;">
+          <img src="sunscreen_1780346052855.png" alt="Naturally Sunscreen" style="width: 100%; height: 100%; object-fit: cover; padding: 0;">
+        </div>
+        <div class="product-body">
+          <div class="product-name">Naturally Sun Screen</div>
+          <div class="product-desc">Daily protection from harmful UV rays while keeping skin nourished. Sulphate free.</div>
+          <div class="product-footer">
+            <div class="product-price">₹220 <small>/ unit</small></div>
+            <a href="https://wa.me/919640170779?text=I'm interested in Naturally Sun Screen" class="btn-buy" target="_blank">Order</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="section-label">Why Choose Us</span>
+      <h2 class="section-title">Reasons to Trust <em>PHT Collection</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🌱</div>
+        <h3>Natural Ingredients</h3>
+        <p>Sourced from nature, free from harmful chemicals.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🔬</div>
+        <h3>Quality Tested</h3>
+        <p>Every product is rigorously tested for safety and efficacy.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">💰</div>
+        <h3>Affordable Pricing</h3>
+        <p>Premium skincare at prices everyone can access.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🤝</div>
+        <h3>Trusted by Customers</h3>
+        <p>Hundreds of satisfied customers across India.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">📅</div>
+        <h3>Suitable for Daily Use</h3>
+        <p>Gentle formulas designed for everyday skincare routines.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" style="color:var(--gold-light)">Customer Benefits</span>
+      <h2 class="section-title">What You <em style="color:var(--gold-light)">Gain</em></h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="benefit-num">01</div>
+        <h3>Healthy Looking Skin</h3>
+        <p>Achieve a natural, radiant glow with consistent use of our products.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-num">02</div>
+        <h3>Easy Daily Routine</h3>
+        <p>Simple application — fits seamlessly into your morning or night routine.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-num">03</div>
+        <h3>Premium Quality</h3>
+        <p>GMP-certified manufacturing ensures consistent, high-quality products.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-num">04</div>
+        <h3>Fast Customer Support</h3>
+        <p>Reach us instantly via WhatsApp or call for any queries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="section-label">Testimonials</span>
+      <h2 class="section-title">What Our <em>Customers Say</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-text">"The Tan Removal Cream is amazing! My skin tone improved visibly within just two weeks of use. Highly recommended for anyone dealing with sun tan."</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">P</div>
+          <div>
+            <div class="author-name">Priya Sharma</div>
+            <div class="author-loc">Hyderabad</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-text">"PHT Collection products are genuinely affordable and effective. The Pulipiri cream worked wonders. Great customer service too!"</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">R</div>
+          <div>
+            <div class="author-name">Ravi Kumar</div>
+            <div class="author-loc">Secunderabad</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★⭐</div>
+        <div class="testimonial-text">"Been using the Naturally Sunscreen every day. It's light, non-greasy and actually protects my skin. Great value for the price."</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">A</div>
+          <div>
+            <div class="author-name">Anita Reddy</div>
+            <div class="author-loc">Warangal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Are PHT Collection products safe for daily use? <span class="icon">+</span></div>
+        <div class="faq-a">Yes! All our products are formulated for daily use and are tested for safety. They are free from harmful chemicals and suitable for regular skincare routines.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">How can I order PHT Collection products? <span class="icon">+</span></div>
+        <div class="faq-a">You can order easily by calling us at 9640170779 or sending a WhatsApp message. We'll confirm your order and arrange delivery to your doorstep.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">How long does it take to see results? <span class="icon">+</span></div>
+        <div class="faq-a">Results vary by product and skin type. Most customers notice visible improvements within 2–4 weeks of consistent daily use. For best results, follow the usage instructions on each product.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Do you offer cash on delivery? <span class="icon">+</span></div>
+        <div class="faq-a">Please contact us directly via call or WhatsApp at 9640170779 to discuss payment and delivery options available in your area.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Are the products suitable for all skin types? <span class="icon">+</span></div>
+        <div class="faq-a">Our products are designed to be gentle and effective for most skin types. If you have specific skin concerns or conditions, we recommend consulting with us before use.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-visual reveal">
+        <div class="about-img">
+          <img src="Logo.jpg" alt="PHT Collection">
+        </div>
+        <div class="about-stats">
+          <div class="stat-box">
+            <div class="stat-num">5+</div>
+            <div class="stat-label">Products</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Customers</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">4.8★</div>
+            <div class="stat-label">Avg Rating</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">GMP</div>
+            <div class="stat-label">Certified</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <span class="section-label">About Us</span>
+        <h2 class="section-title">The <em>PHT</em> Story</h2>
+        <p>PHT Collection is dedicated to providing quality skincare products that help customers maintain healthy and beautiful skin. Our mission is to offer effective skincare solutions at affordable prices.</p>
+        <p>By Pallavi Home Trends, we believe everyone deserves access to premium skincare. We source the finest natural ingredients and ensure every product meets our strict quality standards before reaching your hands.</p>
+        <ul class="about-features">
+          <li>GMP Certified Manufacturing</li>
+          <li>No Harmful Side Effects</li>
+          <li>Dermatologically Formulated</li>
+          <li>Affordable for Every Budget</li>
+          <li>Fast & Friendly Customer Support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Contact <em>Us Today</em></h2>
+    </div>
+    <div class="contact-inner">
+      <div class="contact-info reveal">
+        <h2>We're Here to Help</h2>
+        <p>Have a question about our products? Want to place an order? Reach out through any of the options below and we'll respond promptly.</p>
+        <div class="contact-btns">
+          <a href="https://wa.me/919640170779?text=Hello, I'd like to know more about PHT Collection products" target="_blank" class="btn-whatsapp">💬 WhatsApp: 9640170779</a>
+        </div>
+        <div class="map-placeholder">
+          <div class="map-icon">📍</div>
+          <div>PHT Collection — Hyderabad, Telangana</div>
+          <div style="font-size:.75rem;margin-top:4px;color:var(--muted)">Contact us for exact location</div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <h3>Send Us an Inquiry</h3>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="Your mobile number">
+        </div>
+        <div class="form-group">
+          <label>Product Interest</label>
+          <select>
+            <option value="">Select a product</option>
+            <option>Pulipiri Special Cream – ₹110</option>
+            <option>Tan Removal Cream – ₹549</option>
+            <option>Dead Skin Removal Cream</option>
+            <option>WOW Cream – ₹690</option>
+            <option>Naturally Sun Screen – ₹220</option>
+            <option>Other / All Products</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Any specific query or message..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitForm()">Send via WhatsApp 💬</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="Logo.jpg" alt="PHT Collection">
+      <p>PHT Collection by Pallavi Home Trends. Premium natural skincare at affordable prices, trusted by customers across India.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="#products">Pulipiri Cream</a>
+      <a href="#products">Tan Removal</a>
+      <a href="#products">Dead Skin Removal</a>
+      <a href="#products">WOW Cream</a>
+      <a href="#products">Sunscreen</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="https://wa.me/919640170779" target="_blank">💬 WhatsApp: 9640170779</a>
+      <a href="#faq">FAQ</a>
+      <a href="#testimonials">Reviews</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 PHT Collection by Pallavi Home Trends. All rights reserved.</span>
+    <span>Made with ❤️ for skincare lovers</span>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919640170779?text=Hi, I want to know more about PHT Collection products" target="_blank" class="float-wa" title="Chat on WhatsApp">💬</a>
+
+<!-- STICKY WHATSAPP (MOBILE) -->
+<a href="https://wa.me/919640170779" target="_blank" class="sticky-call" style="background:#25D366;">💬 WhatsApp: 9640170779</a>
+
+<script>
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Hamburger menu
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    const answer = el.nextElementSibling;
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.classList.remove('open');
+      q.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) {
+      el.classList.add('open');
+      answer.classList.add('open');
+    }
+  }
+
+  // Form submit via WhatsApp
+  function submitForm() {
+    const name = document.querySelector('.contact-form input[type="text"]').value;
+    const phone = document.querySelector('.contact-form input[type="tel"]').value;
+    const product = document.querySelector('.contact-form select').value;
+    const msg = document.querySelector('.contact-form textarea').value;
+    const text = `Hello PHT Collection!\n\nName: ${name || 'Not provided'}\nPhone: ${phone || 'Not provided'}\nProduct: ${product || 'General enquiry'}\nMessage: ${msg || 'No message'}`;
+    window.open('https://wa.me/919640170779?text=' + encodeURIComponent(text), '_blank');
+  }
+
+  // Hero Carousel
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.hero-slide');
+  if (slides.length > 0) {
+    setInterval(() => {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }, 3000);
+  }
+</script>
+</body>
+</html>
